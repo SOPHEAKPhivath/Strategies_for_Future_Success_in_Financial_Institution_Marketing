@@ -1,0 +1,154 @@
+\documentclass{article}
+\usepackage{graphicx}  % For images
+\usepackage{amsmath}   % For math symbols
+\usepackage{hyperref}  % For clickable links
+\usepackage{xcolor}    % For colored text
+
+\title{Introduction to Data Science Final Project\\
+	\large Topic: Bank Customer}
+
+\author{SOPHEAK Phivath \\UN BUNHENG}
+\date{\today}
+\begin{document}
+	
+	\maketitle
+	
+	\section{Introduction}
+	Exploratory Data Analysis (EDA) is a crucial step in understanding and preparing data for machine learning. The following steps outline a structured approach to performing EDA.
+	
+	\section{1. Load and Inspect the Data}
+	\begin{itemize}
+		\item \textbf{Check the first few rows}:
+		\begin{verbatim}
+			df.head()
+		\end{verbatim}
+		\item \textbf{Check the dataset shape (rows, columns)}:
+		\begin{verbatim}
+			df.shape
+		\end{verbatim}
+		\item \textbf{Check column names and data types}:
+		\begin{verbatim}
+			df.info()
+		\end{verbatim}
+	\end{itemize}
+	
+	\section{2. Handle Missing Values}
+	\begin{itemize}
+		\item \textbf{Find missing values}:
+		\begin{verbatim}
+			df.isnull().sum()
+		\end{verbatim}
+		\item \textbf{Fill missing values appropriately}:
+		\begin{itemize}
+			\item Drop if too many missing values.
+			\item Fill with mean/median/mode.
+			\item Fill categorical values with "Unknown".
+		\end{itemize}
+	\end{itemize}
+	
+	\section{3. Check for Duplicates}
+	\begin{verbatim}
+		df.duplicated().sum()
+		df.drop_duplicates(inplace=True)
+	\end{verbatim}
+	
+	\section{4. Summary Statistics}
+	\begin{itemize}
+		\item \textbf{Numerical data statistics}:
+		\begin{verbatim}
+			df.describe()
+		\end{verbatim}
+		\item \textbf{Categorical value counts}:
+		\begin{verbatim}
+			df["column_name"].value_counts()
+		\end{verbatim}
+	\end{itemize}
+	
+	\section{5. Data Visualization}
+	\subsection{Histograms for Distribution}
+	\begin{verbatim}
+		df.hist(figsize=(10,6))
+	\end{verbatim}
+	
+	\subsection{Box Plot for Outliers}
+	\begin{verbatim}
+		import seaborn as sns
+		sns.boxplot(x=df["column_name"])
+	\end{verbatim}
+	
+	\subsection{Pairplot for Relationships}
+	\begin{verbatim}
+		sns.pairplot(df)
+	\end{verbatim}
+	
+	\section{6. Correlation Analysis}
+	\begin{verbatim}
+		import seaborn as sns
+		sns.heatmap(df.corr(), annot=True, cmap="coolwarm")
+	\end{verbatim}
+	
+	\section{7. Checking Class Imbalance}
+	\begin{verbatim}
+		df["target_column"].value_counts(normalize=True)
+	\end{verbatim}
+	
+	\section{8. Feature Engineering}
+	\begin{itemize}
+		\item Convert categorical data using One-Hot Encoding or Label Encoding.
+		\item Normalize/scale numerical features if needed.
+	\end{itemize}
+	
+	\section{9. Outlier Detection}
+	\subsection{Z-Score Method}
+	\begin{verbatim}
+		from scipy import stats
+		df[(np.abs(stats.zscore(df.select_dtypes(include=[np.number]))) > 3).any(axis=1)]
+	\end{verbatim}
+	
+	\subsection{Interquartile Range (IQR) Method}
+	\begin{verbatim}
+		Q1 = df["feature_column"].quantile(0.25)
+		Q3 = df["feature_column"].quantile(0.75)
+		IQR = Q3 - Q1
+		df_outliers = df[(df["feature_column"] < (Q1 - 1.5 * IQR)) | (df["feature_column"] > (Q3 + 1.5 * IQR))]
+	\end{verbatim}
+	
+	\section{10. Time Series Data Analysis (If Applicable)}
+	\begin{verbatim}
+		from statsmodels.tsa.seasonal import seasonal_decompose
+		result = seasonal_decompose(df["time_series_column"], period=12)
+		result.plot()
+	\end{verbatim}
+	
+	\section{11. Dimensionality Reduction (If Needed)}
+	\begin{verbatim}
+		from sklearn.decomposition import PCA
+		pca = PCA(n_components=2)
+		pca_transformed = pca.fit_transform(df.select_dtypes(include=[np.number]))
+	\end{verbatim}
+	
+	\section{12. Feature Importance Analysis}
+	\begin{verbatim}
+		from sklearn.ensemble import RandomForestRegressor
+		rf = RandomForestRegressor()
+		rf.fit(X, y)
+		sorted(zip(X.columns, rf.feature_importances_), key=lambda x: x[1], reverse=True)
+	\end{verbatim}
+	
+	\section{13. Checking Data Leakage}
+	\begin{verbatim}
+		df.corr()["target_column"].sort_values(ascending=False)
+	\end{verbatim}
+	
+	\section{14. Final Steps in EDA}
+	\begin{itemize}
+		\item Handle missing values appropriately.
+		\item Remove or transform outliers.
+		\item Standardize or normalize features.
+		\item Perform feature selection for better model performance.
+	\end{itemize}
+	
+	\section{Conclusion}
+	EDA is an iterative process. It helps understand the dataset before applying machine learning models. The insights gained from EDA guide data cleaning, feature selection, and model-building strategies.
+	
+\end{document}
